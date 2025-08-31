@@ -1,9 +1,16 @@
 Package: dotoit
-Title: What the Package Does (One Line, Title Case)
+Title: Function Composition and Operation Framework
 Version: 0.0.0.9000
-Authors@R: 
-    person("First", "Last", , "first.last@example.com", role = c("aut", "cre"))
-Description: What the package does (one paragraph).
+Authors@R: c(
+    person("Mackson", "Ncube", , "macksonncube.stats@gmail.com", role = c("aut", "cre")),
+    person("mightymetrika, LLC", role = c("cph", "fnd"))
+  )
+Description: Provides a framework for applying transformations to data and
+    combining the results of two functions through various operations. The main
+    function 'dotoit' implements the pattern operation(f(d(x)), g(d(x))) where
+    d is a transformation function, f and g are functions to be applied to the
+    transformed data, and operation combines their results. Includes methods
+    for printing, summarizing, and visualizing the results.
 License: MIT + file LICENSE
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
