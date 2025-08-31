@@ -45,7 +45,22 @@ dotoit <- function(x, f, g, d, operation = "*") {
     g_result <- g(xt)
 
     # Apply the operation
-    if (operation == "*") {
+    # if (operation == "*") {
+    #   f_g <- f_result * g_result
+    # } else if (operation == "+") {
+    #   f_g <- f_result + g_result
+    # } else if (operation == "-") {
+    #   f_g <- f_result - g_result
+    # } else if (operation == "/") {
+    #   f_g <- f_result / g_result
+    # } else if (is.function(operation)) {
+    #   f_g <- operation(f_result, g_result)
+    # } else {
+    #   stop("operation must be one of '*', '+', '-', '/' or a function")
+    # }
+    if (is.function(operation)) {
+      f_g <- operation(f_result, g_result)
+    } else if (operation == "*") {
       f_g <- f_result * g_result
     } else if (operation == "+") {
       f_g <- f_result + g_result
@@ -53,8 +68,6 @@ dotoit <- function(x, f, g, d, operation = "*") {
       f_g <- f_result - g_result
     } else if (operation == "/") {
       f_g <- f_result / g_result
-    } else if (is.function(operation)) {
-      f_g <- operation(f_result, g_result)
     } else {
       stop("operation must be one of '*', '+', '-', '/' or a function")
     }
@@ -137,9 +150,9 @@ summary.dotoit <- function(object, ...) {
 
   # Correlation information
   if (n > 1) {
-    cor_x_xt <- cor(object$x, object$xt)
-    cor_x_y <- cor(object$x, object$y)
-    cor_xt_y <- cor(object$xt, object$y)
+    cor_x_xt <- stats::cor(object$x, object$xt)
+    cor_x_y <- stats::cor(object$x, object$y)
+    cor_xt_y <- stats::cor(object$xt, object$y)
 
     cat("Correlations:\n")
     cat("  x vs xt: ", round(cor_x_xt, 3), "\n", sep = "")
@@ -160,11 +173,11 @@ summary.dotoit <- function(object, ...) {
 plot.dotoit <- function(x, which = "all", ...) {
 
   # Set up plotting parameters
-  old_par <- par(no.readonly = TRUE)
-  on.exit(par(old_par))
+  old_par <- graphics::par(no.readonly = TRUE)
+  on.exit(graphics::par(old_par))
 
   if (which == "all") {
-    par(mfrow = c(2, 2))
+    graphics::par(mfrow = c(2, 2))
     plot_transformation(x, ...)
     plot_results(x, ...)
     plot_comparison(x, ...)
@@ -185,44 +198,44 @@ plot.dotoit <- function(x, which = "all", ...) {
 # Helper functions for plotting
 plot_transformation <- function(x, ...) {
   plot(x$x, x$xt,
-       main = "Transformation: x → xt",
+       main = "Transformation: x to xt",
        xlab = "Original (x)",
        ylab = "Transformed (xt)",
        pch = 16, col = "blue", ...)
-  lines(x$x, x$xt, col = "blue", lty = 2)
+  graphics::lines(x$x, x$xt, col = "blue", lty = 2)
 }
 
 plot_results <- function(x, ...) {
   plot(x$xt, x$y,
-       main = "Results: xt → y",
+       main = "Results: xt to y",
        xlab = "Transformed (xt)",
        ylab = "Result (y)",
        pch = 16, col = "red", ...)
-  lines(x$xt, x$y, col = "red", lty = 2)
+  graphics::lines(x$xt, x$y, col = "red", lty = 2)
 }
 
 plot_comparison <- function(x, ...) {
   plot(x$x, x$y,
-       main = "Overall: x → y",
+       main = "Overall: x to y",
        xlab = "Original (x)",
        ylab = "Result (y)",
        pch = 16, col = "darkgreen", ...)
-  lines(x$x, x$y, col = "darkgreen", lty = 2)
+  graphics::lines(x$x, x$y, col = "darkgreen", lty = 2)
 }
 
 plot_residuals <- function(x, ...) {
   # Simple residual-like plot showing deviations from linear relationship
   if (length(x$x) > 2) {
-    lm_fit <- lm(x$y ~ x$x)
-    residuals <- residuals(lm_fit)
+    lm_fit <- stats::lm(x$y ~ x$x)
+    residuals <- stats::residuals(lm_fit)
     plot(x$x, residuals,
          main = "Residuals from Linear Fit",
          xlab = "Original (x)",
          ylab = "Residuals",
          pch = 16, col = "purple", ...)
-    abline(h = 0, col = "gray", lty = 2)
+    graphics::abline(h = 0, col = "gray", lty = 2)
   } else {
     plot(1, 1, type = "n", main = "Residuals (Need > 2 points)")
-    text(1, 1, "Need more than 2 data points\nfor residual analysis")
+    graphics::text(1, 1, "Need more than 2 data points\nfor residual analysis")
   }
 }

@@ -32,3 +32,12 @@ test_that("dotoit works", {
 #   plot(result)    # Four-panel visualization
 #   plot(result, which = "transformation")  # Just transformation plot
 # })
+
+# # Define example functions
+# f <- function(x) x^2
+# g <- function(x) 3*x + 5
+# d <- function(x) x + 1
+#
+# # With custom operation
+# custom_op <- function(a, b) a^2 + b^2
+# dotoit(1:3, f, g, d, custom_op)
